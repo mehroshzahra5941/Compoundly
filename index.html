@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PMFZ8BZV7C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PMFZ8BZV7C');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compoundly — Compound Interest Calculator</title>
+    <meta name="description" content="A beautiful and easy-to-use compound interest calculator.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="real-logo.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= LOADER ================= -->
+    <div class="loader-screen" id="loader">
+
+        <div class="loader-logo">
+            <span>%</span>
+        </div>
+
+        <h1>Compoundly</h1>
+
+        <div class="loader-line">
+            <div class="loader-progress"></div>
+        </div>
+
+        <p>Preparing your calculator...</p>
+    </div>
+
+
+    <!-- ================= MAIN WEBSITE ================= -->
+    <div class="page" id="page">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+
+            <a href="index.html" class="brand">
+                <div class="brand-logo">%</div>
+                <span>Compoundly</span>
+            </a>
+
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="comp-calc.html" class="nav-button">
+                    Calculator
+                </a>
+            </nav>
+
+        </header>
+
+
+        <!-- HERO -->
+        <main>
+
+            <section class="hero">
+
+                <!-- LEFT SIDE -->
+                <div class="hero-content">
+
+                    <div class="small-badge">
+                        <span class="badge-dot"></span>
+                        Smart • Simple • Powerful
+                    </div>
+
+                    <h1>
+                        Make your money
+                        <span>grow smarter.</span>
+                    </h1>
+
+                    <p class="hero-text">
+                        Explore how your savings can grow over time with
+                        compound interest. Calculate, visualize, and understand
+                        your financial growth in seconds.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="comp-calc.html" class="primary-button">
+                            Open Calculator
+                            <span>→</span>
+                        </a>
+
+                        <a href="#features" class="secondary-button">
+                            Explore Features
+                        </a>
+
+                    </div>
+
+                    <div class="hero-note">
+                        <span>✦</span>
+                        Built to make complicated calculations feel simple.
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+                <div class="hero-visual">
+
+                    <div class="glow glow-one"></div>
+                    <div class="glow glow-two"></div>
+
+                    <div class="calculator-preview">
+
+                        <div class="preview-top">
+                            <div>
+                                <p>Investment Growth</p>
+                                <h3>Compound Interest</h3>
+                            </div>
+
+                            <div class="mini-logo">%</div>
+                        </div>
+
+                        <div class="growth-number">
+                            <span>$</span>24,860
+                        </div>
+
+                        <p class="growth-label">
+                            Estimated future value
+                        </p>
+
+                        <div class="fake-chart">
+
+                            <svg viewBox="0 0 400 160"
+                                 preserveAspectRatio="none">
+
+                                <defs>
+                                    <linearGradient
+                                        id="chartGradient"
+                                        x1="0"
+                                        y1="0"
+                                        x2="1"
+                                        y2="0">
+
+                                        <stop offset="0%" />
+                                        <stop offset="50%" />
+                                        <stop offset="100%" />
+
+                                    </linearGradient>
+
+                                    <linearGradient
+                                        id="areaGradient"
+                                        x1="0"
+                                        y1="0"
+                                        x2="0"
+                                        y2="1">
+
+                                        <stop offset="0%" />
+                                        <stop offset="100%" />
+
+                                    </linearGradient>
+                                </defs>
+
+                                <path
+                                    class="chart-area"
+                                    d="M0,140
+                                       C40,132 55,125 90,118
+                                       C125,110 130,105 160,100
+                                       C200,92 210,80 245,72
+                                       C285,62 300,48 330,38
+                                       C355,29 375,18 400,8
+                                       L400,160 L0,160 Z" />
+
+                                <path
+                                    class="chart-line"
+                                    d="M0,140
+                                       C40,132 55,125 90,118
+                                       C125,110 130,105 160,100
+                                       C200,92 210,80 245,72
+                                       C285,62 300,48 330,38
+                                       C355,29 375,18 400,8" />
+
+                            </svg>
+
+                        </div>
+
+                        <div class="preview-stats">
+
+                            <div>
+                                <span>Initial</span>
+                                <strong>$10,000</strong>
+                            </div>
+
+                            <div>
+                                <span>Interest</span>
+                                <strong>8.5%</strong>
+                            </div>
+
+                            <div>
+                                <span>Time</span>
+                                <strong>10 yrs</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FEATURES -->
+            <section class="features-section" id="features">
+
+                <div class="section-heading">
+
+                    <div class="section-tag">
+                        WHY COMPOUNDLY?
+                    </div>
+
+                    <h2>
+                        Everything you need to
+                        <span>understand growth.</span>
+                    </h2>
+
+                    <p>
+                        Simple enough for beginners, powerful enough for
+                        detailed calculations.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-grid">
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon purple-icon">
+                            %
+                        </div>
+
+                        <h3>Compound Interest</h3>
+
+                        <p>
+                            Calculate how your initial investment and
+                            contributions can grow through compound interest.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon blue-icon">
+                            ↗
+                        </div>
+
+                        <h3>Growth Visualization</h3>
+
+                        <p>
+                            See your projected financial growth with clear,
+                            easy-to-understand visualizations.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon pink-icon">
+                            $
+                        </div>
+
+                        <h3>Currency Conversion</h3>
+
+                        <p>
+                            Convert values between different currencies while
+                            exploring your calculations.
+                        </p>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon green-icon">
+                            ✓
+                        </div>
+
+                        <h3>Easy to Use</h3>
+
+                        <p>
+                            No complicated formulas. Enter your numbers and
+                            let Compoundly handle the mathematics.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT -->
+            <section class="about-section" id="about">
+
+                <div class="about-card">
+
+                    <div class="about-logo">
+                        %
+                    </div>
+
+                    <div class="about-content">
+
+                        <div class="section-tag">
+                            ABOUT THE CALCULATOR
+                        </div>
+
+                        <h2>
+                            Small calculations.
+                            <span>Big possibilities.</span>
+                        </h2>
+
+                        <p>
+                            Compoundly is designed to make compound-interest
+                            calculations understandable and visually engaging.
+                            Instead of staring at formulas, you can experiment
+                            with different amounts, rates, contributions, and
+                            time periods.
+                        </p>
+
+                        <a href="comp-calc.html" class="primary-button">
+                            Try it now
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <div class="footer-brand">
+                <div class="brand-logo">%</div>
+                <span>Compoundly</span>
+            </div>
+
+            <p>
+                Calculate smarter. Understand growth.
+            </p>
+
+            <span class="copyright">
+                © 2026 Compoundly
+            </span>
+
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

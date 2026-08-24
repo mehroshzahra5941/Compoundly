@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PMFZ8BZV7C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PMFZ8BZV7C');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compoundly — Calculator</title>
+    <meta
+        name="description"
+        content="Calculate compound interest, contributions and investment growth with Compoundly."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="icon" type="image/png" href="real-logo.png">
+
+    <link rel="stylesheet" href="comp-calc.css">
+</head>
+
+<body>
+
+    <!-- ================= LOADER ================= -->
+
+    <div class="calc-loader" id="calcLoader">
+
+        <div class="loader-orbit">
+
+            <div class="orbit-circle"></div>
+
+            <div class="loader-percent">
+                %
+            </div>
+
+        </div>
+
+        <div class="loader-text">
+            <strong>Compoundly</strong>
+            <span>Loading calculator...</span>
+        </div>
+
+    </div>
+
+
+    <!-- ================= APP ================= -->
+
+    <div class="calculator-page" id="calculatorPage">
+
+        <!-- NAVBAR -->
+
+        <header class="calc-navbar">
+
+            <a href="index.html" class="calc-brand">
+
+                <div class="calc-logo">
+                    %
+                </div>
+
+                <div>
+                    <strong>Compoundly</strong>
+                    <span>Compound Calculator</span>
+                </div>
+
+            </a>
+
+
+            <a href="index.html" class="home-link">
+                ← Home
+            </a>
+
+        </header>
+
+
+        <!-- MAIN -->
+
+        <main class="calculator-main">
+
+            <!-- HEADER -->
+
+            <section class="calculator-heading">
+
+                <div class="heading-badge">
+                    <span></span>
+                    INVESTMENT CALCULATOR
+                </div>
+
+                <h1>
+                    Watch your money
+                    <span>compound.</span>
+                </h1>
+
+                <p>
+                    Enter your investment details and see how your money
+                    could grow over time.
+                </p>
+
+            </section>
+
+
+            <!-- INPUT + RESULT -->
+
+            <section class="calculator-grid">
+
+                <!-- INPUT CARD -->
+
+                <div class="input-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="card-label">YOUR INVESTMENT</span>
+                            <h2>Calculation details</h2>
+                        </div>
+
+                        <div class="header-icon">
+                            %
+                        </div>
+
+                    </div>
+
+
+                    <!-- INITIAL INVESTMENT -->
+
+                    <div class="input-group">
+
+                        <label for="initialInvestment">
+                            Initial investment
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-symbol">$</span>
+
+                            <input
+                                type="number"
+                                id="initialInvestment"
+                                value="10000"
+                                min="0"
+                                step="100"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MONTHLY CONTRIBUTION -->
+
+                    <div class="input-group">
+
+                        <label for="monthlyContribution">
+                            Monthly contribution
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-symbol">$</span>
+
+                            <input
+                                type="number"
+                                id="monthlyContribution"
+                                value="300"
+                                min="0"
+                                step="50"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INTEREST RATE -->
+
+                    <div class="input-group">
+
+                        <div class="label-row">
+
+                            <label for="interestRate">
+                                Annual interest rate
+                            </label>
+
+                            <span
+                                class="range-value"
+                                id="rateDisplay"
+                            >
+                                8%
+                            </span>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="interestRate"
+                            min="0"
+                            max="30"
+                            step="0.1"
+                            value="8"
+                        >
+
+                        <div class="range-labels">
+                            <span>0%</span>
+                            <span>30%</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- YEARS -->
+
+                    <div class="input-group">
+
+                        <div class="label-row">
+
+                            <label for="years">
+                                Investment period
+                            </label>
+
+                            <span
+                                class="range-value"
+                                id="yearsDisplay"
+                            >
+                                10 years
+                            </span>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="years"
+                            min="1"
+                            max="50"
+                            step="1"
+                            value="10"
+                        >
+
+                        <div class="range-labels">
+                            <span>1 year</span>
+                            <span>50 years</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMPOUND FREQUENCY -->
+
+                    <div class="input-group">
+
+                        <label for="compoundFrequency">
+                            Compound frequency
+                        </label>
+
+                        <select id="compoundFrequency">
+
+                            <option value="1">
+                                Annually
+                            </option>
+
+                            <option value="2">
+                                Semi-annually
+                            </option>
+
+                            <option value="4">
+                                Quarterly
+                            </option>
+
+                            <option value="12" selected>
+                                Monthly
+                            </option>
+
+                            <option value="365">
+                                Daily
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="reset-button"
+                        id="resetButton"
+                    >
+                        ↻ Reset calculator
+                    </button>
+
+                </div>
+
+
+                <!-- RESULT CARD -->
+
+                <div class="result-card">
+
+                    <div class="result-top">
+
+                        <div>
+                            <span class="card-label">
+                                ESTIMATED FUTURE VALUE
+                            </span>
+
+                            <h2>Your projection</h2>
+                        </div>
+
+                        <div class="growth-badge">
+                            ↗ Growing
+                        </div>
+
+                    </div>
+
+
+                    <div class="future-value" id="futureValue">
+                        $0
+                    </div>
+
+                    <div class="future-label">
+                        After <strong id="resultYears">10</strong> years
+                    </div>
+
+
+                    <!-- MINI STATS -->
+
+                    <div class="result-stats">
+
+                        <div class="result-stat">
+
+                            <span>
+                                Total invested
+                            </span>
+
+                            <strong id="totalInvested">
+                                $0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="result-stat">
+
+                            <span>
+                                Interest earned
+                            </span>
+
+                            <strong
+                                class="interest-value"
+                                id="interestEarned"
+                            >
+                                $0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROGRESS -->
+
+                    <div class="growth-progress">
+
+                        <div class="progress-label">
+
+                            <span>
+                                Your money
+                            </span>
+
+                            <strong id="interestPercent">
+                                0% growth
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-track">
+                            <div
+                                class="progress-fill"
+                                id="progressFill"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-message" id="resultMessage">
+                        Your calculation will appear here.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= CURRENCY CONVERTER ================= -->
+
+<section class="currency-card">
+
+    <div class="currency-heading">
+
+        <div>
+
+            <span class="card-label">
+                QUICK CONVERTER
+            </span>
+
+            <h2>
+                Convert your money
+            </h2>
+
+            <p>
+                Convert US Dollars into different currencies using
+                the latest available exchange rates.
+            </p>
+
+        </div>
+
+        <div class="currency-icon">
+            $
+        </div>
+
+    </div>
+
+
+    <div class="currency-converter">
+
+        <!-- FROM -->
+
+        <div class="currency-box">
+
+            <label for="usdAmount">
+                FROM
+            </label>
+
+            <div class="currency-input">
+
+                <span class="currency-symbol">
+                    $
+                </span>
+
+                <input
+                    type="number"
+                    id="usdAmount"
+                    value="100"
+                    min="0"
+                    step="1"
+                >
+
+                <span class="currency-code">
+                    USD
+                </span>
+
+            </div>
+
+            <span class="currency-name">
+                🇺🇸 US Dollar
+            </span>
+
+        </div>
+
+
+        <!-- SWAP DECORATION -->
+
+        <div class="currency-arrow">
+            →
+        </div>
+
+
+        <!-- TO -->
+
+        <div class="currency-box">
+
+            <label for="targetCurrency">
+                TO
+            </label>
+
+            <div class="currency-input">
+
+                <span
+                    class="currency-symbol"
+                    id="targetSymbol"
+                >
+                    ₨
+                </span>
+
+                <input
+                    type="text"
+                    id="convertedAmount"
+                    value="0"
+                    readonly
+                >
+
+                <select id="targetCurrency">
+
+                    <option value="PKR" selected>
+                        PKR
+                    </option>
+
+                    <option value="EUR">
+                        EUR
+                    </option>
+
+                    <option value="GBP">
+                        GBP
+                    </option>
+
+                    <option value="CAD">
+                        CAD
+                    </option>
+
+                    <option value="AUD">
+                        AUD
+                    </option>
+
+                    <option value="CHF">
+                        CHF
+                    </option>
+
+                    <option value="JPY">
+                        JPY
+                    </option>
+
+                    <option value="CNY">
+                        CNY
+                    </option>
+
+                    <option value="KRW">
+                        KRW
+                    </option>
+
+                    <option value="AED">
+                        AED
+                    </option>
+
+                    <option value="SAR">
+                        SAR
+                    </option>
+
+                </select>
+
+            </div>
+
+            <span
+                class="currency-name"
+                id="targetCurrencyName"
+            >
+                🇵🇰 Pakistani Rupee
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- RATE INFORMATION -->
+
+    <div class="exchange-info">
+
+        <div class="rate-dot"></div>
+
+        <span id="exchangeRateText">
+            Exchange rate loading...
+        </span>
+
+        <span
+            class="rate-time"
+            id="rateUpdated"
+        >
+            Updating
+        </span>
+
+    </div>
+
+
+    <div class="currency-note">
+
+        <span>✦</span>
+
+        Exchange rates can change throughout the day.
+        The displayed rate is for calculation purposes.
+
+    </div>
+
+</section>
+
+
+            <!-- CHART -->
+
+            <section class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            GROWTH OVER TIME
+                        </span>
+
+                        <h2>
+                            Your investment journey
+                        </h2>
+
+                    </div>
+
+
+                    <div class="chart-legend">
+
+                        <div>
+                            <i class="legend-invested"></i>
+                            Invested
+                        </div>
+
+                        <div>
+                            <i class="legend-growth"></i>
+                            Total value
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-wrapper">
+
+                    <canvas id="growthChart"></canvas>
+
+                </div>
+
+
+                <div class="chart-bottom">
+
+                    <div>
+                        <span>Starting amount</span>
+                        <strong id="chartStarting">$10,000</strong>
+                    </div>
+
+                    <div>
+                        <span>Final value</span>
+                        <strong id="chartFinal">$0</strong>
+                    </div>
+
+                    <div>
+                        <span>Growth</span>
+                        <strong id="chartGrowth">0%</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- YEAR-BY-YEAR TABLE -->
+
+            <section class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+                        <span class="card-label">
+                            YEAR BY YEAR
+                        </span>
+
+                        <h2>
+                            Growth breakdown
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Year</th>
+                                <th>Invested</th>
+                                <th>Interest</th>
+                                <th>Total value</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="yearTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FORMULA -->
+
+            <section class="formula-card">
+
+                <div class="formula-icon">
+                    %
+                </div>
+
+                <div>
+
+                    <span class="card-label">
+                        THE IDEA BEHIND IT
+                    </span>
+
+                    <h2>
+                        Your returns can earn returns too.
+                    </h2>
+
+                    <p>
+                        Compound interest means your investment can grow
+                        not only from the money you add, but also from
+                        previously accumulated interest.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="calc-footer">
+
+            <div class="calc-brand footer-brand">
+
+                <div class="calc-logo">
+                    %
+                </div>
+
+                <strong>Compoundly</strong>
+
+            </div>
+
+            <p>
+                Calculate smarter. Understand growth.
+            </p>
+
+            <span>
+                © 2026 Compoundly
+            </span>
+
+        </footer>
+
+    </div>
+
+
+    <script src="comp-calc.js"></script>
+
+</body>
+</html>
